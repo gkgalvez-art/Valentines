@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>For Danly 💖</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff5f9e, #ff8ccf);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    bottom: -20px;
+    width: 20px;
+    height: 20px;
+    background: #ff2f6d;
+    transform: rotate(45deg);
+    animation: floatUp 8s linear infinite;
+    opacity: 0.8;
+  }
+  .heart::before,
+  .heart::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ff2f6d;
+    border-radius: 50%;
+  }
+  .heart::before { top: -10px; left: 0; }
+  .heart::after { left: -10px; top: 0; }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(45deg); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(45deg); opacity: 0; }
+  }
+
+  /* Confetti */
+  .confetti {
+    position: fixed;
+    top: -10px;
+    width: 10px;
+    height: 10px;
+    animation: fall 3s linear forwards;
+    z-index: 10;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(110vh) rotate(720deg);
+      opacity: 0;
+    }
+  }
+
+  /* Card */
+  .card {
+    position: relative;
+    z-index: 2;
+    background: rgba(0,0,0,0.25);
+    padding: 28px;
+    border-radius: 16px;
+    text-align: center;
+    width: 340px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+
+  h1 {
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+
+  button {
+    margin: 10px;
+    padding: 12px 24px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+  }
+  .yes { background: #2ecc71; color: #000; }
+  .no { background: #e74c3c; color: #000; position: absolute; }
+
+  #result {
+    margin-top: 18px;
+    font-size: 20px;
+    font-weight: bold;
+  }
+
+  /* Your photo */
+  .me {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    animation: sway 3s ease-in-out infinite;
+  }
+
+  .me img {
+    width: 240px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  }
+
+  @keyframes sway {
+    0%, 100% { transform: translateX(-50%) rotate(-2deg); }
+    50% { transform: translateX(-50%) rotate(2deg); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hearts generator -->
+<script>
+  for (let i = 0; i < 25; i++) {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.animationDuration = (5 + Math.random() * 5) + "s";
+    h.style.opacity = Math.random();
+    document.body.appendChild(h);
+  }
+</script>
+
+<!-- Simple sound -->
+<audio id="yesSound">
+  <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=" type="audio/wav">
+</audio>
+
+<!-- Your photo (rename your photo to me.jpg or change this filename) -->
+<div class="me">
+  <img src="me.jpg" alt="Me asking you out">
+</div>
+
+<!-- Valentine prompt -->
+<div class="card" id="card">
+  <h1 id="question">Danly, will you go out with me this Valentine’s Day? 💖</h1>
+  <div style="position: relative; height: 80px;">
+    <button class="yes" onclick="showYes()">YES</button>
+    <button class="no" id="noBtn">NO</button>
+  </div>
+  <p id="result"></p>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+
+  function moveNoButton() {
+    const card = document.getElementById("card");
+    const maxX = card.clientWidth - noBtn.offsetWidth;
+    const maxY = card.clientHeight - noBtn.offsetHeight;
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+
+  noBtn.addEventListener("mouseover", moveNoButton);
+  noBtn.addEventListener("click", moveNoButton);
+
+  function showYes() {
+    document.getElementById("question").innerText = "💖💖💖";
+    document.getElementById("result").innerText =
+      "Congratulations, Danly! You are my date this Valentine’s Day! 💕";
+
+    // Play sound
+    const sound = document.getElementById("yesSound");
+    sound.currentTime = 0;
+    sound.play();
+
+    // Confetti
+    for (let i = 0; i < 80; i++) {
+      const c = document.createElement("div");
+      c.className = "confetti";
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+      c.style.animationDuration = (2 + Math.random() * 2) + "s";
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 4000);
+    }
+
+    // ✅ Submit to your Google Form
+    const formURL = "https://docs.google.com/forms/d/e/1FAIpQLSdNrJYbTryKNiu2TCjqjt_jNJ5YVxliqTQRlcmK0QpxIcxGgQ/formResponse";
+    const fieldID = "entry.242714845";
+
+    const data = new FormData();
+    data.append(fieldID, "Yes");
+
+    fetch(formURL, {
+      method: "POST",
+      mode: "no-cors",
+      body: data
+    });
+  }
+</script>
+
+</body>
+</html>
